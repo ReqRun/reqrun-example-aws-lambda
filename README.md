@@ -11,7 +11,7 @@ Runnable AWS Lambda example that accepts an event, forwards the OpenAI-compatibl
 ## Prerequisites
 
 - Node.js 20+
-- a ReqRun project API key from [https://app.reqrun.com](https://app.reqrun.com)
+- a ReqRun project API key and signing secret from [https://app.reqrun.com](https://app.reqrun.com)
 
 ## Setup
 
@@ -25,6 +25,7 @@ cp .env.example .env
 
 ```env
 REQRUN_API_KEY=REQRUN_LIVE_YOUR_PROJECT_KEY_HERE
+REQRUN_SIGNING_SECRET=REQRUN_SIGNING_SECRET_HERE
 REQRUN_BASE_URL=https://api.reqrun.com
 ```
 
@@ -47,3 +48,5 @@ You can deploy this file into a normal Node.js 20 Lambda and pass JSON input wit
 - `prompt`
 - `idempotencyKey`
 - `wait`
+
+Hosted ReqRun keys use signed requests. Copy the signing secret when the key is created because it is only shown once.
